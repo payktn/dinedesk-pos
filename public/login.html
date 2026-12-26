@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DineDesk – Log in</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <header>
+      <h1 id="restName">DineDesk</h1>
+      <p>Restaurant POS · staff log in</p>
+    </header>
+    <form id="loginForm" autocomplete="off">
+      <label for="username">Username</label>
+      <input id="username" required autofocus>
+      <label for="password">Password</label>
+      <input id="password" type="password" required>
+      <p class="warn" id="msg"></p>
+      <button type="submit">Log in</button>
+      <div class="demo-accounts">
+        Demo accounts (password = role + 1234):<br>
+        <button type="button" class="ghost small" data-u="admin">admin</button>
+        <button type="button" class="ghost small" data-u="cashier">cashier</button>
+        <button type="button" class="ghost small" data-u="kitchen">kitchen</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/common.js"></script>
+<script>
+// Already logged in? Go straight to this role's page.
+(async () => {
+  const me = await api('GET', '/api/auth/me');
+  if (me.status === 200) { location.href = me.data.home; return; }
+  const p = await api('GET', '/api/profile');
+  if (p.status === 200) { if (p.data.name) $('restName').textContent = p.data.name; showLogo(p.data.logo_url); }
+})();
+
+$('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const r = await api('POST', '/api/auth/login', { username: $('username').value.trim(), password: $('password').value });
+  if (r.status === 200) { location.href = r.data.home; return; }
+  flash($('msg'), r.data.error || 'Login failed');
+  $('password').value = '';
+  $('password').focus();
+});
+
+document.querySelectorAll('[data-u]').forEach((b) => b.addEventListener('click', () => {
+  $('username').value = b.dataset.u;
+  $('password').value = b.dataset.u + '1234';
+}));
+</script>
+</body>
+</html>
