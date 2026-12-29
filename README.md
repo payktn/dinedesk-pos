@@ -18,6 +18,9 @@ A web system for restaurant ordering, kitchen tracking and payment, built as a u
 
 ![ER diagram](docs/ERD.png)
 
+## My role
+Project manager. I wrote the SQL with AI assistance, led scope decisions and ran test-fix-retest cycles. The web interface was built with AI assistance.
+
 ## Run it
 1. In `sql/04_dinedesk_app_user.sql`, replace `CHANGE_ME_password` with your own password.
 2. As the MySQL root user, run the four files in `sql/` in order.
@@ -29,3 +32,13 @@ npm start               # http://localhost:3000
 ```
 
 Demo logins (local use only): `admin` / `admin1234`, `cashier` / `cashier1234`, `kitchen` / `kitchen1234`.
+
+## Themes
+
+The app has four optional looks. See [themes/](themes/) for screenshots and how to switch.
+
+| Neon City | Fantasy Menu |
+|---|---|
+| ![Neon City](themes/screenshots/neon-city-cashier.jpg) | ![Fantasy Menu](themes/screenshots/fantasy-menu-cashier.jpg) |
+| **Red Comic** | **Blue Glass** |
+| ![Red Comic](themes/screenshots/red-comic-cashier.jpg) | ![Blue Glass](themes/screenshots/blue-glass-cashier.jpg) |

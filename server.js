@@ -24,6 +24,8 @@ app.get('/cashier', requirePage('cashier', 'admin'), page('cashier.html'));
 app.get('/kitchen', requirePage('kitchen', 'admin'), page('kitchen.html'));
 app.get('/admin', requirePage('admin'), page('admin.html'));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'), { setHeaders: (res) => res.setHeader('X-Content-Type-Options', 'nosniff') }));   // uploaded photos + QR
+// Optional look: set THEME in .env to a folder name inside themes/ (files there replace the ones in public/)
+if (process.env.THEME) app.use(express.static(path.join(__dirname, 'themes', path.basename(process.env.THEME))));
 app.use(express.static(path.join(__dirname, 'public')));   // login page, style.css, common.js
 
 // ---- API. Who may call what: -------------------------------------------
