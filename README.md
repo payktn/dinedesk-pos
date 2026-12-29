@@ -2,7 +2,7 @@
 
 A web system that takes a restaurant order from the table, to the kitchen, to payment.
 
-**MySQL 8 · Node.js · Express** | University team project, team of 4, 2026
+**MySQL 8 · Node.js · Express** | Team project, team of 4, 2026
 
 ![Cashier screen with an open order; payment is locked until the food is served](docs/screenshots/cashier.jpg)
 

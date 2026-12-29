@@ -120,7 +120,7 @@ CREATE TABLE menu_price_audit (
 USE dinedesk;
 
 INSERT INTO restaurant_profile (name, address, logo_url) VALUES
-('DineDesk Bistro', '99 Moo 18, Khlong Nueng, Khlong Luang, Pathum Thani 12120', NULL);
+('DineDesk Bistro', '123 Example Road, Bangkok 10110', NULL);
 
 INSERT INTO users (username, password_hash, full_name, role) VALUES
 ('admin',   '$2a$10$NdOqhYNF766YC7.rzlEtf.8Xlt6OIXblyNBwv8gywo6OUE7GrCsji', 'Somchai Admin',   'admin'),
