@@ -1,5 +1,5 @@
 // db.js - one shared connection pool for the whole app
-// Criterion 5: the login comes from .env (never typed here), and it is the
+// The login comes from .env (never typed here), and it is the
 // least-privilege dinedesk_app account from sql/04_dinedesk_app_user.sql, not root.
 require('dotenv').config();
 const mysql = require('mysql2/promise');

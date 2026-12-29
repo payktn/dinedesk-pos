@@ -1,5 +1,5 @@
 // middleware/handleError.js - one place that turns a database error into a safe reply
-// Criterion 5: the full error goes to the server console only; the browser gets a
+// The full error goes to the server console only; the browser gets a
 // generic message with no SQL, table or column names in it.
 
 // Writes the real database error to the server console (the developer's view).

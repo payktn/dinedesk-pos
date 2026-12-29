@@ -1,6 +1,6 @@
 -- 04_dinedesk_app_user.sql
 -- the least-privilege MySQL account the app connects as. Run as root.
--- Criterion 5 (Database Security): the app never connects as root, and this password lives only in .env.
+-- Database Security: the app never connects as root, and this password lives only in .env.
 
 CREATE USER IF NOT EXISTS 'dinedesk_app'@'localhost' IDENTIFIED BY 'CHANGE_ME_password';
 

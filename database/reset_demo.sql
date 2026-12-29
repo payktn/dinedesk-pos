@@ -8,7 +8,7 @@
 -- ============ sql/01_dinedesk_schema.sql ============
 -- 01_dinedesk_schema.sql
 -- the DineDesk schema (8 tables). Run this file first, as root.
--- Criterion 1 (ER Diagram & Database Schema).
+-- ER Diagram & Database Schema.
 
 CREATE DATABASE IF NOT EXISTS dinedesk;
 USE dinedesk;
@@ -146,7 +146,7 @@ INSERT INTO menu_items (name, category, description, base_price, is_available) V
 -- ============ sql/03_dinedesk_procedures_triggers.sql ============
 -- 03_dinedesk_procedures_triggers.sql
 -- stored procedures and triggers. Run after 02, as root.
--- Criterion 6 (Advanced SQL Features). Every one of these is called by the app during the demo.
+-- Advanced SQL Features. Every one of these is called by the app.
 
 USE dinedesk;
 
@@ -325,7 +325,7 @@ DELIMITER ;
 -- ============ sql/04_dinedesk_app_user.sql ============
 -- 04_dinedesk_app_user.sql
 -- the least-privilege MySQL account the app connects as. Run as root.
--- Criterion 5 (Database Security): the app never connects as root, and this password lives only in .env.
+-- Database Security: the app never connects as root, and this password lives only in .env.
 
 CREATE USER IF NOT EXISTS 'dinedesk_app'@'localhost' IDENTIFIED BY 'CHANGE_ME_password';
 

@@ -1,6 +1,6 @@
 -- 01_dinedesk_schema.sql
 -- the DineDesk schema (8 tables). Run this file first, as root.
--- Criterion 1 (ER Diagram & Database Schema).
+-- ER Diagram & Database Schema.
 
 CREATE DATABASE IF NOT EXISTS dinedesk;
 USE dinedesk;

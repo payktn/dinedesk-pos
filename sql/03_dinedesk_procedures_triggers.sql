@@ -1,6 +1,6 @@
 -- 03_dinedesk_procedures_triggers.sql
 -- stored procedures and triggers. Run after 02, as root.
--- Criterion 6 (Advanced SQL Features). Every one of these is called by the app during the demo.
+-- Advanced SQL Features. Every one of these is called by the app.
 
 USE dinedesk;
 
